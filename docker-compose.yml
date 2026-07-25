@@ -1,0 +1,59 @@
+# docker-compose.yml
+# Nyatuin semua service: database, NLP, gateway, frontend.
+# Jalanin semua sekali perintah: docker compose up
+
+services:
+  # DATABASE: PostgreSQL + PostGIS
+  postgres:
+    image: postgis/postgis:15-3.3
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: flood_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # NLP: Python FastAPI + model Bi-LSTM
+  nlp:
+    build: ./services/nlp
+    environment:
+      DB_HOST: postgres
+      DATA_DIR: /data
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/data:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # GATEWAY: Golang
+  gateway:
+    build: ./services/api
+    environment:
+      NLP_URL: "http://nlp:8000"    # nama service
+      DB_URL: "postgresql://postgres:flood123@postgres:5432/flood_db?sslmode=disable"
+    ports:
+      - "8080:8080"
+    depends_on:
+      - nlp
+      - postgres
+
+  # FRONTEND: web server buat index.html
+  frontend:
+    image: nginx:alpine
+    ports:
+      - "3000:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+    depends_on:
+      - gateway
+
+volumes:
+  pgdata:

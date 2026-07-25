@@ -1,0 +1,12 @@
+# Lingkungan Python
+venv/
+env/
+__pycache__/
+*.pyc
+
+# Konfigurasi Docker & Rahasia
+.env
+docker-compose.override.yml
+
+# File sistem lainnya
+.DS_Store
