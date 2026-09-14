@@ -47,14 +47,14 @@ Ekstraksi lokasi memakai *gazetteer matching* terhadap 548 wilayah administratif
 ## 🏗️ Arsitektur
 
 ```
-┌─────────────────┐      ┌──────────────┐      ┌───────────────────┐
-│ Frontend         │─────▶│ API Gateway  │─────▶│ NLP Service        │
-│ (HTML/JS/Leaflet)│      │ (Golang)     │      │ (Python/FastAPI)   │
-└─────────────────┘      └──────┬───────┘      │ Bi-LSTM + Gazetteer│
+┌──────────────── ─┐       ┌──────────────┐       ┌─── ────────────────┐
+│ Frontend         │─── ─▶│ API Gateway  │─────▶ │ NLP Service        │
+│ (HTML/JS/Leaflet)│       │ (Golang)     │       │ (Python/FastAPI)   │
+└───────────────── ┘       └──────┬───────┘       │ Bi-LSTM + Gazetteer│
                                   │              └──────────┬─────────┘
-                                  ▼                          ▼
+                                  ▼                         ▼
                           ┌────────────────────────────────────┐
-                          │  PostgreSQL + PostGIS                │
+                          │  PostgreSQL + PostGIS              │
                           └────────────────────────────────────┘
 ```
 
@@ -119,4 +119,4 @@ Proyek ini dibuat untuk keperluan akademik. Bebas dipakai sebagai referensi, moh
 
 ## 🙋 Kontak
 
-Almas Ikbar Fahriza — [tautan LinkedIn/email opsional]
+Almas Ikbar Fahriza — almasfahrizacde@gmail.com
