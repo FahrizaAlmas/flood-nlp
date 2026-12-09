@@ -11,11 +11,10 @@ Sistem *text mining* yang mengklasifikasikan jenis bencana alam dari teks Twitte
 
 ## 📸 Tampilan
 
-<!-- Taruh screenshot dashboard kamu di sini, misal:
-![Dashboard](docs/screenshot-dashboard.png)
--->
+<img width="1366" height="768" alt="Screenshot (92)" src="https://github.com/user-attachments/assets/23783f98-b05a-42fd-9a60-a10d056fff68" />
+<img width="1366" height="768" alt="Screenshot (95)" src="https://github.com/user-attachments/assets/76afa522-3c82-4e71-8795-3b8c17e1855f" />
+<img width="1366" height="768" alt="Screenshot (86)" src="https://github.com/user-attachments/assets/922144d4-5b64-48f1-9bc3-4bd0e0b5bfdc" />
 
-*(tambahkan screenshot dashboard di sini)*
 
 ---
 
@@ -32,13 +31,13 @@ Sistem *text mining* yang mengklasifikasikan jenis bencana alam dari teks Twitte
 
 ## 🧠 Model
 
-| Metrik | Nilai |
-|---|---|
-| Akurasi | **98,9%** |
-| Macro F1-score | 0,989 |
-| Jumlah data | 5.080 tweet (data asli, tanpa augmentasi) |
-| Kategori | Banjir, Gempa Bumi, Kebakaran, Tanah Longsor |
-| Arsitektur | Bidirectional LSTM (embedding 100d, hidden 128, 2 layer) |
+| Metrik          | Nilai                                                    |
+|-----------------|----------------------------------------------------------|
+| Akurasi         | **98,9%**                                                |
+| Macro F1-score  | 0,989                                                    |
+| Jumlah data     | 5.080 tweet (data asli, tanpa augmentasi)                |
+| Kategori        | Banjir, Gempa Bumi, Kebakaran, Tanah Longsor             |
+| Arsitektur      | Bidirectional LSTM (embedding 100d, hidden 128, 2 layer) |
 
 Ekstraksi lokasi memakai *gazetteer matching* terhadap 548 wilayah administratif Indonesia (514 kabupaten/kota + 34 provinsi), sebagai alternatif *Named Entity Recognition* yang membutuhkan dataset beranotasi yang belum tersedia luas untuk domain ini.
 
