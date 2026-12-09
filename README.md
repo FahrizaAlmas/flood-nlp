@@ -13,10 +13,10 @@ Sistem *text mining* yang mengklasifikasikan jenis bencana alam dari teks Twitte
 
 
 
+
+<img width="1366" height="768" alt="Screenshot (77)" src="https://github.com/user-attachments/assets/6c5a132b-a415-46bc-b2d8-6fffe2ef946a" />
 <img width="1366" height="768" alt="Screenshot (94)" src="https://github.com/user-attachments/assets/5ee2e981-a63c-4159-ba20-8033536c394d" />
 <img width="1366" height="768" alt="Screenshot (86)" src="https://github.com/user-attachments/assets/922144d4-5b64-48f1-9bc3-4bd0e0b5bfdc" />
-<img width="1366" height="768" alt="Screenshot (77)" src="https://github.com/user-attachments/assets/6c5a132b-a415-46bc-b2d8-6fffe2ef946a" />
-
 ---
 
 ## ✨ Fitur
